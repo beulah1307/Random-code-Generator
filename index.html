@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Random HTML/CSS/JS Code Generator</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    padding: 20px;
+    background: #f3f4f6;
+  }
+  textarea {
+    width: 100%;
+    height: 150px;
+    margin-bottom: 10px;
+    font-family: monospace;
+  }
+  button {
+    padding: 10px 20px;
+    margin: 5px 0;
+    background: #2563eb;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+  }
+  button:hover {
+    background: #1e40af;
+  }
+  iframe {
+    width: 100%;
+    height: 300px;
+    border: 1px solid #ccc;
+    margin-top: 10px;
+    background: white;
+  }
+</style>
+</head>
+<body>
+
+<h1>Random HTML/CSS/JS Generator</h1>
+<button onclick="generateCode()">Generate Random Code</button>
+
+<h3>HTML</h3>
+<textarea id="htmlCode"></textarea>
+
+<h3>CSS</h3>
+<textarea id="cssCode"></textarea>
+
+<h3>JavaScript</h3>
+<textarea id="jsCode"></textarea>
+
+<button onclick="runCode()">Run Code</button>
+
+<iframe id="preview"></iframe>
+
+<script>
+const snippets = [
+  {
+    html: "<button id='btn'>Click Me</button>",
+    css: "button{padding:10px 20px;background:red;color:white;border:none;border-radius:5px;cursor:pointer}",
+    js: "document.getElementById('btn').onclick = () => alert('Button Clicked!');"
+  },
+  {
+    html: "<div class='box'></div>",
+    css: ".box{width:100px;height:100px;background:blue;animation:spin 2s infinite linear}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}",
+    js: ""
+  },
+  {
+    html: "<h1>Hello World!</h1>",
+    css: "h1{color:green;text-align:center;}",
+    js: ""
+  },
+ 
+  {
+    html: "<button id='btn'>Click Me</button>",
+    css: "button{padding:10px 20px;background:red;color:white;border:none;border-radius:5px;cursor:pointer}",
+    js: "document.getElementById('btn').onclick = () => alert('Button Clicked!');"
+  },
+  {
+    html: "<div class='box'></div>",
+    css: ".box{width:100px;height:100px;background:blue;animation:spin 2s infinite linear}@keyframes spin{from{transform:rotate(0)}to{transform:rotate(360deg)}}",
+    js: ""
+  },
+  {
+    html: "<h1>Hello World!</h1>",
+    css: "h1{color:green;text-align:center;}",
+    js: ""
+  },
+  {
+    html: "<p id='clock'></p>",
+    css: "p{font-size:2em;text-align:center;color:#333;}",
+    js: "setInterval(()=>{document.getElementById('clock').textContent=new Date().toLocaleTimeString();},1000);"
+  },
+  {
+    html: "<div class='pulse'></div>",
+    css: ".pulse{width:50px;height:50px;background:purple;border-radius:50%;animation:pulse 1.5s infinite}@keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.5);opacity:0.5}100%{transform:scale(1);opacity:1}}",
+    js: ""
+  },
+  {
+    html: "<input id='name' placeholder='Enter your name'><button id='greetBtn'>Greet</button>",
+    css: "input,button{padding:8px;margin:5px;}button{background:teal;color:white;border:none;border-radius:4px;cursor:pointer}",
+    js: "document.getElementById('greetBtn').onclick=()=>alert('Hello, '+document.getElementById('name').value+'!');"
+  },
+  {
+    html: "<ul id='list'></ul><button id='addItem'>Add Item</button>",
+    css: "ul{list-style:none;padding:0}li{padding:5px;background:#eee;margin:3px 0}",
+    js: "let count=1;document.getElementById('addItem').onclick=()=>{const li=document.createElement('li');li.textContent='Item '+count++;document.getElementById('list').appendChild(li);};"
+  },
+  {
+    html: "<div id='colorBox' style='width:100px;height:100px;'></div><button id='changeColor'>Change Color</button>",
+    css: "button{margin-top:10px;padding:8px;background:orange;color:white;border:none;cursor:pointer}",
+    js: "document.getElementById('changeColor').onclick=()=>{document.getElementById('colorBox').style.backgroundColor='#'+Math.floor(Math.random()*16777215).toString(16);};"
+  },
+  {
+    html: "<marquee>Scrolling Text!</marquee>",
+    css: "marquee{color:red;font-weight:bold;font-size:20px;}",
+    js: ""
+  },
+  {
+    html: "<canvas id='myCanvas' width='200' height='200'></canvas>",
+    css: "canvas{border:1px solid #000}",
+    js: "const ctx=document.getElementById('myCanvas').getContext('2d');ctx.fillStyle='blue';ctx.fillRect(20,20,160,160);"
+  },
+  {
+    html: "<h2 id='hoverText'>Hover over me</h2>",
+    css: "h2{transition:color 0.3s;}h2:hover{color:tomato;}",
+    js: ""
+  },
+  {
+    html: "<progress id='progressBar' value='0' max='100'></progress>",
+    css: "progress{width:100%;height:20px;}",
+    js: "let val=0;setInterval(()=>{if(val<=100){document.getElementById('progressBar').value=val++;}},100);"
+  },
+  {
+    html: "<button id='shakeBtn'>Shake Me</button>",
+    css: "button{padding:10px 20px;background:crimson;color:white;border:none;cursor:pointer}@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}.shake{animation:shake 0.5s;}",
+    js: "document.getElementById('shakeBtn').onclick=()=>{const btn=document.getElementById('shakeBtn');btn.classList.add('shake');setTimeout(()=>btn.classList.remove('shake'),500);};"
+  }
+];
+
+
+function generateCode(){
+  const random = snippets[Math.floor(Math.random() * snippets.length)];
+  document.getElementById('htmlCode').value = random.html;
+  document.getElementById('cssCode').value = random.css;
+  document.getElementById('jsCode').value = random.js;
+}
+
+function runCode(){
+  const html = document.getElementById('htmlCode').value;
+  const css = `<style>${document.getElementById('cssCode').value}</style>`;
+  const js = `<script>${document.getElementById('jsCode').value}<\/script>`;
+  document.getElementById('preview').srcdoc = html + css + js;
+}
+
+// Generate something on page load
+generateCode();
+</script>
+
+</body>
+</html>
